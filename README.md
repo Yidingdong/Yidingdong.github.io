@@ -67,7 +67,7 @@ Extra files: `robots.txt`, `sitemap.xml`, `favicon.svg`
 - Sticky top header: name + DE/EN/ZH language switcher + dark/light toggle
 - **Mobile (<=480px):** slim single-row header; navbar collapses behind hamburger (☰) button; smooth grid-template-rows animation
 - Navbar: Start / Zeitstrahl / Blog / Ideen (active page highlighted)
-- Footer: GitHub Invertocat SVG icon + mayiding@gmx.de
+- Footer: GitHub Invertocat SVG icon + itsyidsecretary@gmail.com
 - Dark mode: `html.dark-mode` class; persisted in localStorage; flash prevented by inline `<script>` before CSS in every `<head>`
 - Language: `data-de`/`data-en`/`data-zh` attrs; `script.js` uses `innerHTML` (allows HTML links in values); default German
 - SEO: `robots.txt`, `sitemap.xml`, JSON-LD Person schema (index.html), Open Graph tags (all pages), canonical URLs, noindex on 404
@@ -175,7 +175,7 @@ Extra files: `robots.txt`, `sitemap.xml`, `favicon.svg`
 | 2026-03 | Languages row: individual chips, each opens a modal popup |
 | 2026-03 | script.js uses innerHTML so data attrs can carry anchor links |
 | 2026-03 | Hector split: Chess (Kindheit, not yet in HTML) + Enigma (Grundschule, present) |
-| 2026-03 | Email: mayiding@gmx.de in all footers |
+| 2026-03 | Email: itsyidsecretary@gmail.com in all footers |
 | 2026-03 | Favicon: favicon.svg (YM initials, dark square) |
 | 2026-03 | SEO: robots.txt, sitemap.xml, JSON-LD Person schema, Open Graph, canonical URLs |
 | 2026-03 | Site live at itsyid.com; master = Pages branch, main = dev |
