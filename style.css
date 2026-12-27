@@ -1699,3 +1699,21 @@ html.dark-mode .sticky-content {
 [data-under-review] {
     display: none !important;
 }
+
+/* Shown on every page while data-under-review hides the content. */
+.update-notice {
+    max-width: 34rem;
+    margin: 3rem auto;
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--text-secondary);
+    background-color: var(--surface-color);
+    border: 1px dashed var(--text-secondary);
+    border-radius: 4px;
+}
+
+.update-notice-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}

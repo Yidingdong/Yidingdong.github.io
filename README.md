@@ -226,3 +226,11 @@ The owner requested that unfinished sections disappear from the live website unt
 - Remove `data-under-review` from a section and its navigation link after its content is ready. Timeline overlays must also have their marker removed when restored.
 - The separate `/FA-Counter/` GitHub Pages project is unaffected.
 - The stylesheet URL is versioned for this visibility change so returning visitors receive the hiding rule immediately after refreshing.
+
+## Update notice — 27 December 2026
+
+The owner asked for the website to say that it is being updated.
+
+- `.update-notice` appears on the homepage below the greeting and at the top of Timeline, Blog and Ideas, whose content is hidden. It is available in German, English and Chinese.
+- Remove the notice from a page together with its `data-under-review` markers. The styles are at the end of `style.css`.
+- The stylesheet URL is versioned again so returning visitors receive the new styles.
