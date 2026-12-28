@@ -39,15 +39,37 @@ const stickyHeader = document.querySelector('.header');
 
 const groups = document.querySelectorAll('.timeline-group');
 
+function expandGroup(group) {
+    const body = group.querySelector('.timeline-group-body');
+    if (group.classList.contains('open')) {
+        body.style.maxHeight = 'none'; // already open: just fit the new content
+    } else {
+        group.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+    }
+    // Arm the scroll-in animation for items in this group (first open only)
+    group.querySelectorAll('.timeline-item').forEach(setupItemAnimation);
+}
+
 groups.forEach(group => {
     const header = group.querySelector('.timeline-group-header');
     const body   = group.querySelector('.timeline-group-body');
 
+    // Once open, drop the fixed height: switching language or rotating a
+    // phone makes the text longer, and a fixed height would cut it off.
+    body.addEventListener('transitionend', e => {
+        if (e.target === body && e.propertyName === 'max-height' && group.classList.contains('open')) {
+            body.style.maxHeight = 'none';
+        }
+    });
+
     header.addEventListener('click', () => {
         const isOpen = group.classList.contains('open');
         if (isOpen) {
-            // Collapse: animate back to peek height
+            // Collapse: animate from the real height back to peek height
             group.classList.remove('open');
+            body.style.maxHeight = body.scrollHeight + 'px';
+            void body.offsetHeight; // commit the start height, 'none' cannot be animated
             body.style.maxHeight = PEEK_HEIGHT;
 
             // If user was scrolled deep into this group, scroll back
@@ -64,10 +86,7 @@ groups.forEach(group => {
             }, 410);
         } else {
             // Expand: measure actual content height and animate to it
-            group.classList.add('open');
-            body.style.maxHeight = body.scrollHeight + 'px';
-            // Arm the scroll-in animation for items in this group (first open only)
-            group.querySelectorAll('.timeline-item').forEach(setupItemAnimation);
+            expandGroup(group);
         }
     });
 });
@@ -77,6 +96,15 @@ groups.forEach(group => {
 
 const filterButtons = document.querySelectorAll('.filter-tag');
 const timelineItems = document.querySelectorAll('.timeline-item[data-tags]');
+
+// Hide filters that no entry uses yet. They appear by themselves as soon as
+// an entry in timeline.html carries the matching word in data-tags.
+const usedTags = new Set([...timelineItems].flatMap(i => i.getAttribute('data-tags').split(' ')));
+filterButtons.forEach(btn => {
+    const filter = btn.getAttribute('data-filter');
+    // style.display, not hidden: the mobile rule for .filter-tag sets display
+    btn.style.display = (filter === 'all' || usedTags.has(filter)) ? '' : 'none';
+});
 
 filterButtons.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -98,15 +126,12 @@ filterButtons.forEach(btn => {
 
         // Show placeholder in empty groups; keep all groups open; scroll to first match
         groups.forEach(group => {
-            const body        = group.querySelector('.timeline-group-body');
             const items       = group.querySelectorAll('.timeline-item[data-tags]');
             const placeholder = group.querySelector('.filter-empty-msg');
             const visibleCount = [...items].filter(i => i.style.display !== 'none').length;
 
             placeholder.hidden = (visibleCount > 0 || filter === 'all');
-            group.classList.add('open');
-            body.style.maxHeight = body.scrollHeight + 'px';
-            group.querySelectorAll('.timeline-item').forEach(setupItemAnimation);
+            expandGroup(group);
         });
 
         // Scroll to first group that has matching items
@@ -190,6 +215,18 @@ function openOverlay(id) {
     history.pushState({ overlay: id }, '', '#' + id);
 }
 
+// Leave an overlay that has no link of its own. history.back() is only right
+// if the overlay was opened from the timeline; after a direct link such as
+// timeline.html#FTC it would leave the page.
+function dismissOverlay(panel) {
+    panel.classList.remove('is-open');
+    if (history.state?.overlay) {
+        history.back();
+    } else {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+}
+
 function closeOverlay(panel, destination) {
     if (!panel) return;
     panel.classList.remove('is-open');
@@ -220,8 +257,7 @@ document.querySelectorAll('.back-btn').forEach(btn => {
         if (href && href !== '#') {
             closeOverlay(panel, href);
         } else {
-            panel.classList.remove('is-open');
-            history.back();
+            dismissOverlay(panel);
         }
     });
 });
@@ -235,8 +271,7 @@ document.addEventListener('keydown', e => {
     if (href && href !== '#') {
         closeOverlay(open, href);
     } else {
-        open.classList.remove('is-open');
-        history.back();
+        dismissOverlay(open);
     }
 });
 
@@ -247,7 +282,9 @@ window.addEventListener('popstate', () => {
 });
 
 // Deep-link on initial page load (e.g. timeline.html?ref=skills#FTC)
-const initHash = window.location.hash.slice(1);
+// The browser encodes umlauts in the hash (#Fr%C3%BChstudium), ids do not.
+let initHash = window.location.hash.slice(1);
+try { initHash = decodeURIComponent(initHash); } catch { /* malformed link: use as is */ }
 if (initHash) {
     const initEl = document.getElementById(initHash);
     if (initEl?.classList.contains('detail-view')) {
