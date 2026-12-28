@@ -98,16 +98,16 @@ Extra files: `robots.txt`, `sitemap.xml`, `favicon.svg`
    - Biweekly Tuesday afternoon blocks dimmed at 50% opacity
    - Legend + horizontal scroll on narrow screens
 
-5. **Meine Fähigkeiten / My Skills** — heading only, intentionally empty (not yet decided)
+5. **Mein Skillset / My Skills** — languages, programming languages, tools and practical experience filled; Soft Skills still empty
 
 ### timeline.html
 - 4 accordion groups: Kindheit / Grundschule / Gymnasium / gymnasiale Oberstufe
 - **Order: anti-chronological** — JS reverses group order and items-within-groups at load time
-- Filter bar: Alle / Bildungsweg / Erfolge / Persönliches / Projekte / Ehrenamt / Berufserfahrung
+- Filter bar: Alle / Bildungsweg / Persönliche Projekte / Ehrenamt / Stipendiat. Berufserfahrung, Praxiserfahrung, Soft Skills, Hard Skills and Meilensteine exist too, but `timeline.js` hides every filter until an entry carries its word in `data-tags`
 - When filtering: empty groups show "Keine Einträge für diesen Filter." (multilingual); page scrolls to first group with matches
 - Tag badges on each entry (language-aware)
 - Clicking entry opens detail view (CSS :target); back button returns
-- **Detail views with real content:** #HTML, #Frühstudium (intro only)
+- **Detail views with real content:** #HTML, #Frühstudium (intro only); German only, EN/ZH still placeholder: #birth, #Kindergarten, #Grundschule1, #Grundschule2
 - **Detail views with stubs (structure exists, personal text still `[Platzhalter]`):** #Nachhilfe, #ETA
 - **Detail views fully placeholder:** all others — see TODO.md
 - KKSt2 card preview text: "Meine letzten zwei Jahre am KKSt. Leistungskurse Mathematik, Wirtschaft, Physik."

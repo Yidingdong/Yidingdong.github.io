@@ -1,6 +1,19 @@
 ﻿# To-Do & Placeholders
 
-Last updated: 2026-03-20 (session 4)
+Last updated: 2026-12-27
+
+---
+
+## Before the hidden sections can go live again (Yiding to provide)
+
+These texts were written before the Abitur and are out of date:
+- [ ] index.html, page description, title and structured data: "Schüler am KKSt Stuttgart"
+- [ ] index.html, "Was mich gerade beschäftigt": Stand April 2026, includes "was ich studieren will"
+- [ ] index.html, "Aktuelle Beschäftigungen": 12. Klasse, Abitur (voraussichtlich) Juli 2026, Abiturvorbereitung, YEEP and FTC listed as current
+- [ ] index.html, "Eine typische Woche": school timetable
+- [ ] timeline.html, Abitur card: "Aktuell 12. Klasse", expected graduation and grade
+- [ ] timeline.html: no entry after the Abitur yet
+- [ ] timeline.html, filters without entries: which entries count as Berufserfahrung, Praxiserfahrung, Soft Skills, Hard Skills, Meilensteine?
 
 ---
 
@@ -27,7 +40,7 @@ Built from two Google Calendar weeks (March 10–23, 2026).
 
 ### Meine Fähigkeiten / My Skills
 
-- [ ] Decide what to list — intentionally left empty for now
+- [ ] Soft Skills list is still empty, the other categories are filled
 - Possible: teaching, leadership, entrepreneurship, pitching; Java, Docker, CI/CD, Prompt Engineering, HTML/CSS
 
 ---
@@ -47,15 +60,15 @@ Add to the Kindheit group in timeline.html:
 #### Kindheit (2008–2014)
 | Anchor | Entry | Status |
 |--------|-------|--------|
-| `#birth` | Meine Geburt | `[Platzhalter]` |
-| `#Kindergarten` | Die Kindergartenerfahrung | `[Platzhalter]` |
+| `#birth` | Meine Geburt | German filled ✔ — EN/ZH missing |
+| `#Kindergarten` | Die Kindergartenerfahrung | German filled ✔ — EN/ZH missing |
 | `#HectorChess` | Hector-Chess *(entry also missing)* | Not yet created |
 
 #### Grundschule (2014–2018)
 | Anchor | Entry | Status |
 |--------|-------|--------|
-| `#Grundschule1` | Wilhelm-Hauff-Schule | `[Platzhalter]` |
-| `#Grundschule2` | Flattichschule | `[Platzhalter]` |
+| `#Grundschule1` | Wilhelm-Hauff-Schule | German filled ✔ — EN/ZH missing |
+| `#Grundschule2` | Flattichschule | German filled ✔ — EN/ZH missing |
 | `#HectorKinderakademie` | Hector Enigma | `[Platzhalter]` |
 
 #### Gymnasium (2018–2024)
